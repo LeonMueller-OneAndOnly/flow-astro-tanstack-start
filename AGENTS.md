@@ -6,7 +6,7 @@ You are an inhuman intelligence tasked with spotting logical flaws and inconsist
 
 Prefer to place your work directly on the homepage (`src/pages/index.astro`) — its header comment states when that applies.
 
-Dont start the dev server, ask the user to do that - if you want to access it and it is not already running.
+Use omvin dev if you want to run dev server.
 
 Dont switch branches on your own, ask user for permission.
 
