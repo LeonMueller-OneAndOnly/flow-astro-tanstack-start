@@ -5,7 +5,6 @@ minimumReleaseAge: 10080
 # list can go.
 minimumReleaseAgeExclude:
   - astro@7.3.8
-  - vite@8.3.4
   - "@astrojs/react@7.0.1"
   - "@astrojs/internal-helpers@0.12.0"
   - "@astrojs/markdown-satteri@0.4.3"
