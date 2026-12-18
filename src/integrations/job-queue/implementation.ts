@@ -46,27 +46,7 @@ export type JobHandler<TPayload> = (
   context: JobQueueContext<TPayload>,
 ) => unknown;
 
-type HotApi = {
-  accept: () => void;
-  dispose: (cb: () => void) => void;
-};
-
-type HotImportMeta = ImportMeta & {
-  hot?: HotApi;
-};
-
-/**
- * Vite's module runner exposes `import.meta.hot` as a getter that *throws*
- * ("[module runner] HMR client was closed") once the runner is torn down, which
- * happens on every dev server restart. Optional chaining does not protect against
- * a throwing getter, so the read itself has to be wrapped.
- */
-export function readHotApi(meta: ImportMeta | undefined): HotApi | undefined {
-  return Result.from(() => (meta as HotImportMeta | undefined)?.hot).unwrapOr(undefined);
-}
-
 export type DefineJobOptions<TName extends TQueueName, TSchema extends z.ZodType> = {
-  importMeta?: HotImportMeta;
   name: TName;
   schema: TSchema;
   handler: JobHandler<z.output<TSchema>>;
@@ -221,8 +201,6 @@ export function createJobRegistry(): JobRegistry {
 
   return {
     defineJob(options) {
-      readHotApi(options.importMeta)?.accept();
-
       const job = createDefinedJob(options, (cron) => {
         if (!import.meta.env.DEV && crons.has(cron.key)) {
           throw new Error(`Cron job key already registered: ${cron.key}`);
